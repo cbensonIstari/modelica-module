@@ -1,0 +1,33 @@
+[tool.poetry]
+name = "modelica-module"
+version = "1.0.0"
+description = "Istari module for parsing and analyzing Modelica .mo files via modelica-builder"
+authors = ["Istari Engineering <gandalf@istaridigital.com>"]
+readme = "README.md"
+packages = [{include = "modelica_module"}]
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.13"
+pydantic = "^2.11.0"
+modelica-builder = ">=0.3.0"
+antlr4-python3-runtime = ">=4.9"
+
+[tool.poetry.group.dev.dependencies]
+pyinstaller = "^6.15.0"
+pytest = "^8.4.1"
+pytest-cov = "^6.2.1"
+ruff = ">=0.4.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poe.tasks]
+build_binary = "pyinstaller --onefile --collect-all modelica_builder --collect-all antlr4 --name=modelica_module modelica_module/__main__.py"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]

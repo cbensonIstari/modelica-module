@@ -1,0 +1,167 @@
+{
+  "module_name": "@istari:modelica-module",
+  "module_version": "1.0.0",
+  "module_type": "function",
+  "module_checksum": "hash",
+  "module_display_name": "Modelica Model Analyzer Module",
+  "internal": false,
+  "tool": "modelica-builder",
+  "tool_versions": ["0.7"],
+  "tool_display_name": "modelica-builder (NREL, Modelica AST Parser)",
+  "operating_systems": ["macOS 26"],
+  "agent_version": ">9.0.0",
+  "authors": [
+    {
+      "name": "Istari Engineering",
+      "email": "gandalf@istaridigital.com"
+    }
+  ],
+  "dependencies": [],
+  "dev_dependencies": [
+    {
+      "name": "Python",
+      "version": ">=3.12,<3.13",
+      "tool_type": "auxiliary_tool",
+      "reason": "Required for building and running the module.",
+      "url": "https://www.python.org/"
+    },
+    {
+      "name": "modelica-builder",
+      "version": ">=0.3.0",
+      "tool_type": "auxiliary_tool",
+      "reason": "AST-based Modelica .mo file parser/editor (NREL).",
+      "url": "https://github.com/NREL/modelica-builder"
+    },
+    {
+      "name": "antlr4-python3-runtime",
+      "version": ">=4.9",
+      "tool_type": "auxiliary_tool",
+      "reason": "ANTLR4 runtime required by modelica-builder for grammar parsing.",
+      "url": "https://www.antlr.org/"
+    }
+  ],
+  "functions": {
+    "@istari:ParseModelica": [
+      {
+        "entrypoint": "modelica_module",
+        "run_command": "{entrypoint} ParseModelica --input-file {input_file} --output-file {output_file} --temp-dir {temp_dir}",
+        "function_schema": {
+          "inputs": {
+            "input_model": {
+              "type": "user_model",
+              "validation_types": ["@extension:mo"],
+              "optional": false
+            }
+          },
+          "outputs": [
+            { "name": "model_structure_json", "type": "file", "required": true },
+            { "name": "metadata", "type": "file", "required": true }
+          ]
+        },
+        "operating_systems": ["macOS 26"],
+        "tool_versions": ["0.7"]
+      }
+    ],
+    "@istari:ExtractComponents": [
+      {
+        "entrypoint": "modelica_module",
+        "run_command": "{entrypoint} ExtractComponents --input-file {input_file} --output-file {output_file} --temp-dir {temp_dir}",
+        "function_schema": {
+          "inputs": {
+            "input_model": {
+              "type": "user_model",
+              "validation_types": ["@extension:mo"],
+              "optional": false
+            }
+          },
+          "outputs": [
+            { "name": "components_json", "type": "file", "required": true },
+            { "name": "metadata", "type": "file", "required": true }
+          ]
+        },
+        "operating_systems": ["macOS 26"],
+        "tool_versions": ["0.7"]
+      }
+    ],
+    "@istari:ExtractConnections": [
+      {
+        "entrypoint": "modelica_module",
+        "run_command": "{entrypoint} ExtractConnections --input-file {input_file} --output-file {output_file} --temp-dir {temp_dir}",
+        "function_schema": {
+          "inputs": {
+            "input_model": {
+              "type": "user_model",
+              "validation_types": ["@extension:mo"],
+              "optional": false
+            }
+          },
+          "outputs": [
+            { "name": "connections_json", "type": "file", "required": true },
+            { "name": "metadata", "type": "file", "required": true }
+          ]
+        },
+        "operating_systems": ["macOS 26"],
+        "tool_versions": ["0.7"]
+      }
+    ],
+    "@istari:ExtractParameters": [
+      {
+        "entrypoint": "modelica_module",
+        "run_command": "{entrypoint} ExtractParameters --input-file {input_file} --output-file {output_file} --temp-dir {temp_dir}",
+        "function_schema": {
+          "inputs": {
+            "input_model": {
+              "type": "user_model",
+              "validation_types": ["@extension:mo"],
+              "optional": false
+            }
+          },
+          "outputs": [
+            { "name": "parameters_json", "type": "file", "required": true },
+            { "name": "metadata", "type": "file", "required": true }
+          ]
+        },
+        "operating_systems": ["macOS 26"],
+        "tool_versions": ["0.7"]
+      }
+    ],
+    "@istari:CompareModels": [
+      {
+        "entrypoint": "modelica_module",
+        "run_command": "{entrypoint} CompareModels --input-file {input_file} --output-file {output_file} --temp-dir {temp_dir}",
+        "function_schema": {
+          "inputs": {
+            "input_model": {
+              "type": "user_model",
+              "validation_types": ["@extension:mo"],
+              "optional": false
+            },
+            "second_model": {
+              "type": "user_model",
+              "validation_types": ["@extension:mo"],
+              "optional": false
+            }
+          },
+          "outputs": [
+            { "name": "comparison_json", "type": "file", "required": true },
+            { "name": "metadata", "type": "file", "required": true }
+          ]
+        },
+        "operating_systems": ["macOS 26"],
+        "tool_versions": ["0.7"]
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "operating_systems": ["macOS 26"],
+      "install": "scripts/macos/install.sh",
+      "build": {
+        "command": "scripts/macos/build.sh",
+        "output_path": "dist/"
+      },
+      "test_unit": "scripts/macos/test_unit.sh",
+      "clean": "scripts/macos/clean.sh"
+    }
+  ]
+}

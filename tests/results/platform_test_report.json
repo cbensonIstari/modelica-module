@@ -1,0 +1,55 @@
+{
+  "module": "@istari:modelica-module",
+  "version": "1.0.0",
+  "test_type": "platform_e2e",
+  "timestamp": "2026-04-01T13:27:16.331292+00:00",
+  "duration_s": 462.473362,
+  "platform_url": "https://fileservice-v2.demo.istari.app",
+  "models_uploaded": {
+    "dc_motor": "aca26c42-4c85-4bc8-86c1-88ca8cfbd7bf",
+    "dc_motor_v2": "ab3848f0-ef5b-4337-902c-99ba98da8f11"
+  },
+  "results": [
+    {
+      "function": "@istari:ParseModelica (smoke)",
+      "status": "COMPLETED",
+      "passed": true,
+      "job_id": "bf04d3a1-8817-49c3-994b-183cc96ae22b",
+      "elapsed_s": 166
+    },
+    {
+      "function": "@istari:ExtractComponents (happy)",
+      "status": "COMPLETED",
+      "passed": true,
+      "job_id": "46d6f0c2-e09b-48c5-8ee9-576468740758",
+      "elapsed_s": 91
+    },
+    {
+      "function": "@istari:ExtractConnections (happy)",
+      "status": "COMPLETED",
+      "passed": true,
+      "job_id": "543b3fe6-699c-4022-82a7-f99cdb9d5a12",
+      "elapsed_s": 75
+    },
+    {
+      "function": "@istari:ExtractParameters (happy)",
+      "status": "COMPLETED",
+      "passed": true,
+      "job_id": "ac3f2f86-30d5-49f0-b7e4-2512d0281457",
+      "elapsed_s": 45
+    },
+    {
+      "function": "@istari:CompareModels (happy)",
+      "status": "COMPLETED",
+      "passed": true,
+      "job_id": "92a626fe-d5bc-40ca-8535-ada9e162d2d5",
+      "elapsed_s": 76
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "verdict": "PASS"
+  }
+}
