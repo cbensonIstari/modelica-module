@@ -1,14 +1,18 @@
 {
   "module_name": "@istari:modelica-module",
-  "module_version": "1.0.0",
+  "module_version": "1.1.0",
   "module_type": "function",
   "module_checksum": "hash",
   "module_display_name": "Modelica Model Analyzer Module",
   "internal": false,
   "tool": "modelica-builder",
-  "tool_versions": ["0.7"],
+  "tool_versions": [
+    "0.7"
+  ],
   "tool_display_name": "modelica-builder (NREL, Modelica AST Parser)",
-  "operating_systems": ["macOS 26"],
+  "operating_systems": [
+    "macOS 26"
+  ],
   "agent_version": ">9.0.0",
   "authors": [
     {
@@ -49,17 +53,31 @@
           "inputs": {
             "input_model": {
               "type": "user_model",
-              "validation_types": ["@extension:mo"],
+              "validation_types": [
+                "@extension:mo"
+              ],
               "optional": false
             }
           },
           "outputs": [
-            { "name": "model_structure_json", "type": "file", "required": true },
-            { "name": "metadata", "type": "file", "required": true }
+            {
+              "name": "model_structure_json",
+              "type": "file",
+              "required": true
+            },
+            {
+              "name": "metadata",
+              "type": "file",
+              "required": true
+            }
           ]
         },
-        "operating_systems": ["macOS 26"],
-        "tool_versions": ["0.7"]
+        "operating_systems": [
+          "macOS 26"
+        ],
+        "tool_versions": [
+          "0.7"
+        ]
       }
     ],
     "@istari:ExtractComponents": [
@@ -70,17 +88,31 @@
           "inputs": {
             "input_model": {
               "type": "user_model",
-              "validation_types": ["@extension:mo"],
+              "validation_types": [
+                "@extension:mo"
+              ],
               "optional": false
             }
           },
           "outputs": [
-            { "name": "components_json", "type": "file", "required": true },
-            { "name": "metadata", "type": "file", "required": true }
+            {
+              "name": "components_json",
+              "type": "file",
+              "required": true
+            },
+            {
+              "name": "metadata",
+              "type": "file",
+              "required": true
+            }
           ]
         },
-        "operating_systems": ["macOS 26"],
-        "tool_versions": ["0.7"]
+        "operating_systems": [
+          "macOS 26"
+        ],
+        "tool_versions": [
+          "0.7"
+        ]
       }
     ],
     "@istari:ExtractConnections": [
@@ -91,17 +123,31 @@
           "inputs": {
             "input_model": {
               "type": "user_model",
-              "validation_types": ["@extension:mo"],
+              "validation_types": [
+                "@extension:mo"
+              ],
               "optional": false
             }
           },
           "outputs": [
-            { "name": "connections_json", "type": "file", "required": true },
-            { "name": "metadata", "type": "file", "required": true }
+            {
+              "name": "connections_json",
+              "type": "file",
+              "required": true
+            },
+            {
+              "name": "metadata",
+              "type": "file",
+              "required": true
+            }
           ]
         },
-        "operating_systems": ["macOS 26"],
-        "tool_versions": ["0.7"]
+        "operating_systems": [
+          "macOS 26"
+        ],
+        "tool_versions": [
+          "0.7"
+        ]
       }
     ],
     "@istari:ExtractParameters": [
@@ -112,17 +158,66 @@
           "inputs": {
             "input_model": {
               "type": "user_model",
-              "validation_types": ["@extension:mo"],
+              "validation_types": [
+                "@extension:mo"
+              ],
               "optional": false
             }
           },
           "outputs": [
-            { "name": "parameters_json", "type": "file", "required": true },
-            { "name": "metadata", "type": "file", "required": true }
+            {
+              "name": "parameters_json",
+              "type": "file",
+              "required": true
+            },
+            {
+              "name": "metadata",
+              "type": "file",
+              "required": true
+            }
           ]
         },
-        "operating_systems": ["macOS 26"],
-        "tool_versions": ["0.7"]
+        "operating_systems": [
+          "macOS 26"
+        ],
+        "tool_versions": [
+          "0.7"
+        ]
+      }
+    ],
+    "@istari:PlotComponentTree": [
+      {
+        "entrypoint": "modelica_module",
+        "run_command": "{entrypoint} PlotComponentTree --input-file {input_file} --output-file {output_file} --temp-dir {temp_dir}",
+        "function_schema": {
+          "inputs": {
+            "input_model": {
+              "type": "user_model",
+              "validation_types": [
+                "@extension:mo"
+              ],
+              "optional": false
+            }
+          },
+          "outputs": [
+            {
+              "name": "component_tree_png",
+              "type": "file",
+              "required": true
+            },
+            {
+              "name": "metadata",
+              "type": "file",
+              "required": true
+            }
+          ]
+        },
+        "operating_systems": [
+          "macOS 26"
+        ],
+        "tool_versions": [
+          "0.7"
+        ]
       }
     ],
     "@istari:CompareModels": [
@@ -133,28 +228,46 @@
           "inputs": {
             "input_model": {
               "type": "user_model",
-              "validation_types": ["@extension:mo"],
+              "validation_types": [
+                "@extension:mo"
+              ],
               "optional": false
             },
             "second_model": {
               "type": "user_model",
-              "validation_types": ["@extension:mo"],
+              "validation_types": [
+                "@extension:mo"
+              ],
               "optional": false
             }
           },
           "outputs": [
-            { "name": "comparison_json", "type": "file", "required": true },
-            { "name": "metadata", "type": "file", "required": true }
+            {
+              "name": "comparison_json",
+              "type": "file",
+              "required": true
+            },
+            {
+              "name": "metadata",
+              "type": "file",
+              "required": true
+            }
           ]
         },
-        "operating_systems": ["macOS 26"],
-        "tool_versions": ["0.7"]
+        "operating_systems": [
+          "macOS 26"
+        ],
+        "tool_versions": [
+          "0.7"
+        ]
       }
     ]
   },
   "scripts": [
     {
-      "operating_systems": ["macOS 26"],
+      "operating_systems": [
+        "macOS 26"
+      ],
       "install": "scripts/macos/install.sh",
       "build": {
         "command": "scripts/macos/build.sh",

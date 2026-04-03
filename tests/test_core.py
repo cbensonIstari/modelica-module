@@ -224,3 +224,75 @@ class TestIstariWrapperFormat:
         assert len(outputs) == 2
         comparison = json.loads(open(outputs[0].path).read())
         assert comparison["summary"]["total_changes"] > 0
+
+
+# === PlotComponentTree ===
+class TestPlotComponentTree:
+    def test_plot_dc_motor(self, dc_motor_path, temp_dir):
+        """PlotComponentTree produces a PNG for DC motor model."""
+        from modelica_module.functions.plot_component_tree import plot_component_tree
+
+        input_json = json.dumps({
+            "input_model": {"type": "user_model", "value": dc_motor_path},
+        })
+
+        outputs = plot_component_tree(input_json, temp_dir)
+        assert len(outputs) == 2
+
+        plot_output = next(o for o in outputs if o.name == "component_tree_png")
+        assert os.path.exists(plot_output.path)
+        assert plot_output.path.endswith(".png")
+        # PNG magic bytes
+        with open(plot_output.path, "rb") as f:
+            assert f.read(4) == b"\x89PNG"
+
+        metadata_output = next(o for o in outputs if o.name == "metadata")
+        metadata = json.loads(open(metadata_output.path).read())
+        assert metadata["function"] == "PlotComponentTree"
+        assert metadata["model_name"] == "DCMotor"
+        assert metadata["statistics"]["num_components"] == 3
+        assert metadata["statistics"]["num_parameters"] == 3
+        assert metadata["output_dpi"] == 200
+
+    def test_plot_spring_mass_damper(self, spring_mass_damper_path, temp_dir):
+        """PlotComponentTree works with spring-mass-damper model."""
+        from modelica_module.functions.plot_component_tree import plot_component_tree
+
+        input_json = json.dumps({
+            "input_model": {"type": "user_model", "value": spring_mass_damper_path},
+        })
+
+        outputs = plot_component_tree(input_json, temp_dir)
+        assert len(outputs) == 2
+        metadata = json.loads(open(outputs[1].path).read())
+        assert metadata["model_name"] == "SpringMassDamper"
+        assert metadata["statistics"]["num_components"] == 4
+
+    def test_plot_empty_model(self, empty_model_path, temp_dir):
+        """PlotComponentTree handles empty model gracefully."""
+        from modelica_module.functions.plot_component_tree import plot_component_tree
+
+        input_json = json.dumps({
+            "input_model": {"type": "user_model", "value": empty_model_path},
+        })
+
+        outputs = plot_component_tree(input_json, temp_dir)
+        assert len(outputs) == 2
+        metadata = json.loads(open(outputs[1].path).read())
+        assert metadata["statistics"]["num_components"] == 0
+
+    def test_plot_nonexistent_file(self, temp_dir):
+        """PlotComponentTree raises for nonexistent file."""
+        from modelica_module.functions.plot_component_tree import plot_component_tree
+
+        input_json = json.dumps({
+            "input_model": {"type": "user_model", "value": "/nonexistent/path.mo"},
+        })
+
+        with pytest.raises((ValueError, FileNotFoundError)):
+            plot_component_tree(input_json, temp_dir)
+
+    def test_plot_registered(self):
+        """PlotComponentTree is registered in FUNCTIONS."""
+        from modelica_module.functions.registry import FUNCTIONS
+        assert "PlotComponentTree" in FUNCTIONS

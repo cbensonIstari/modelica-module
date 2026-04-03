@@ -10,6 +10,7 @@ from modelica_module.functions import (  # noqa: F401
     extract_connections,
     extract_parameters,
     parse_modelica,
+    plot_component_tree,
 )
 from modelica_module.functions.registry import FUNCTIONS
 

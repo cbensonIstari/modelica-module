@@ -11,6 +11,7 @@ python = ">=3.12,<3.13"
 pydantic = "^2.11.0"
 modelica-builder = ">=0.3.0"
 antlr4-python3-runtime = ">=4.9"
+matplotlib = ">=3.7"
 
 [tool.poetry.group.dev.dependencies]
 pyinstaller = "^6.15.0"

@@ -1,0 +1,1384 @@
+{
+  "module": "@istari:modelica-module",
+  "module_version": "1.0.0",
+  "timestamp": "2026-04-01T10:47:51.981163",
+  "system_id": "c329f430-825c-4355-aad3-001f43ea4192",
+  "system_url": "https://demo.istari.app/systems/c329f430-825c-4355-aad3-001f43ea4192",
+  "readme_model_id": "0f11c1a6-590e-4d8a-a8f2-1913db1642e6",
+  "readme_path": "/var/folders/ff/7f3cnvn92xsdz8qqzrvk1csw0000gn/T/tmpyxtp2x4v/SYSTEM_README.md",
+  "final_config_id": "28b4b575-6513-446b-85be-c575342aa024",
+  "agent_id": "e0fddacb-5ff2-4e47-b5df-9b64228e7f55",
+  "functions_tested": [
+    {
+      "name": "ParseModelica",
+      "function_key": "@istari:ParseModelica",
+      "status": "COMPLETED",
+      "job_id": "4e9346d7-1004-4778-89bc-820c2c5e0925",
+      "job_url": "https://demo.istari.app/jobs/4e9346d7-1004-4778-89bc-820c2c5e0925",
+      "duration_seconds": 60,
+      "timeline": "JobStatusName.PENDING -> JobStatusName.CLAIMED -> JobStatusName.VALIDATING -> JobStatusName.RUNNING -> JobStatusName.UPLOADING -> JobStatusName.COMPLETED",
+      "description": "Parse the DC Motor model into an AST/structural summary",
+      "artifacts": [
+        {
+          "id": "02fd1a98-22fa-4da7-85ea-53f10a4bc7ee",
+          "name": "metadata.json",
+          "size": 269,
+          "link": "https://demo.istari.app/artifacts/02fd1a98-22fa-4da7-85ea-53f10a4bc7ee",
+          "file_id": "c0b4a726-45a3-4a1c-834a-9c570f254be0",
+          "content": {
+            "function": "ParseModelica",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "num_components": 3,
+              "num_parameters": 3,
+              "num_connections": 2,
+              "num_equations": 2
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "8cd4b23c-fc70-4e5e-acc0-a683d018561b",
+          "name": "model_structure.json",
+          "size": 1839,
+          "link": "https://demo.istari.app/artifacts/8cd4b23c-fc70-4e5e-acc0-a683d018561b",
+          "file_id": "e74b50a1-f81d-4507-93e1-a7789bd7c511",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "within_clause": "Examples",
+            "model_type": "model",
+            "extends": [],
+            "components": [
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Resistor",
+                "name": "resistor",
+                "modifications": {
+                  "R": "R"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Inductor",
+                "name": "inductor",
+                "modifications": {
+                  "L": "L"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Mechanics.Rotational.Components.Inertia",
+                "name": "inertia",
+                "modifications": {
+                  "J": "J"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "R",
+                "type": "Real",
+                "default_value": "1.0",
+                "unit": "Ohm",
+                "description": "Resistance [Ohm]"
+              },
+              {
+                "name": "L",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "H",
+                "description": "Inductance [H]"
+              },
+              {
+                "name": "J",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "kg.m2",
+                "description": "Inertia [kg.m2]"
+              }
+            ],
+            "connections": [
+              {
+                "from_port": "resistor.n",
+                "to_port": "inductor.p",
+                "from_component": "resistor",
+                "to_component": "inductor"
+              },
+              {
+                "from_port": "inductor.n",
+                "to_port": "emf.p",
+                "from_component": "inductor",
+                "to_component": "emf"
+              }
+            ],
+            "equations": [
+              "connect(resistor.n,inductor.p)",
+              "connect(inductor.n,emf.p)"
+            ],
+            "statistics": {
+              "num_components": 3,
+              "num_parameters": 3,
+              "num_connections": 2,
+              "num_equations": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ExtractComponents",
+      "function_key": "@istari:ExtractComponents",
+      "status": "COMPLETED",
+      "job_id": "50494cf7-5416-4ace-acfc-94c0a70e3f54",
+      "job_url": "https://demo.istari.app/jobs/50494cf7-5416-4ace-acfc-94c0a70e3f54",
+      "duration_seconds": 45,
+      "timeline": "JobStatusName.PENDING -> JobStatusName.CLAIMED -> JobStatusName.VALIDATING -> JobStatusName.RUNNING -> JobStatusName.UPLOADING -> JobStatusName.COMPLETED",
+      "description": "Extract component declarations (resistor, inductor, inertia)",
+      "artifacts": [
+        {
+          "id": "8652d2b2-87da-44d0-a947-b24a1aba2835",
+          "name": "metadata.json",
+          "size": 347,
+          "link": "https://demo.istari.app/artifacts/8652d2b2-87da-44d0-a947-b24a1aba2835",
+          "file_id": "0f1d5a68-3cea-4d77-bf6f-ef8d44062d53",
+          "content": {
+            "function": "ExtractComponents",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "total_components": 3,
+              "unique_types": 3,
+              "by_package": {
+                "Modelica.Electrical.Analog.Basic": 2,
+                "Modelica.Mechanics.Rotational.Components": 1
+              }
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "c546f6b8-cc6e-4362-9820-ae2ae52522b4",
+          "name": "components.json",
+          "size": 987,
+          "link": "https://demo.istari.app/artifacts/c546f6b8-cc6e-4362-9820-ae2ae52522b4",
+          "file_id": "5b876859-1576-4ef4-9df5-22384deff570",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "components": [
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Resistor",
+                "name": "resistor",
+                "modifications": {
+                  "R": "R"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Inductor",
+                "name": "inductor",
+                "modifications": {
+                  "L": "L"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Mechanics.Rotational.Components.Inertia",
+                "name": "inertia",
+                "modifications": {
+                  "J": "J"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              }
+            ],
+            "statistics": {
+              "total_components": 3,
+              "unique_types": 3,
+              "by_package": {
+                "Modelica.Electrical.Analog.Basic": 2,
+                "Modelica.Mechanics.Rotational.Components": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "02fd1a98-22fa-4da7-85ea-53f10a4bc7ee",
+          "name": "metadata.json",
+          "size": 269,
+          "link": "https://demo.istari.app/artifacts/02fd1a98-22fa-4da7-85ea-53f10a4bc7ee",
+          "file_id": "c0b4a726-45a3-4a1c-834a-9c570f254be0",
+          "content": {
+            "function": "ParseModelica",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "num_components": 3,
+              "num_parameters": 3,
+              "num_connections": 2,
+              "num_equations": 2
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "8cd4b23c-fc70-4e5e-acc0-a683d018561b",
+          "name": "model_structure.json",
+          "size": 1839,
+          "link": "https://demo.istari.app/artifacts/8cd4b23c-fc70-4e5e-acc0-a683d018561b",
+          "file_id": "e74b50a1-f81d-4507-93e1-a7789bd7c511",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "within_clause": "Examples",
+            "model_type": "model",
+            "extends": [],
+            "components": [
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Resistor",
+                "name": "resistor",
+                "modifications": {
+                  "R": "R"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Inductor",
+                "name": "inductor",
+                "modifications": {
+                  "L": "L"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Mechanics.Rotational.Components.Inertia",
+                "name": "inertia",
+                "modifications": {
+                  "J": "J"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "R",
+                "type": "Real",
+                "default_value": "1.0",
+                "unit": "Ohm",
+                "description": "Resistance [Ohm]"
+              },
+              {
+                "name": "L",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "H",
+                "description": "Inductance [H]"
+              },
+              {
+                "name": "J",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "kg.m2",
+                "description": "Inertia [kg.m2]"
+              }
+            ],
+            "connections": [
+              {
+                "from_port": "resistor.n",
+                "to_port": "inductor.p",
+                "from_component": "resistor",
+                "to_component": "inductor"
+              },
+              {
+                "from_port": "inductor.n",
+                "to_port": "emf.p",
+                "from_component": "inductor",
+                "to_component": "emf"
+              }
+            ],
+            "equations": [
+              "connect(resistor.n,inductor.p)",
+              "connect(inductor.n,emf.p)"
+            ],
+            "statistics": {
+              "num_components": 3,
+              "num_parameters": 3,
+              "num_connections": 2,
+              "num_equations": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ExtractConnections",
+      "function_key": "@istari:ExtractConnections",
+      "status": "COMPLETED",
+      "job_id": "7ea4c8b8-a28f-4363-a33f-80571f2864b7",
+      "job_url": "https://demo.istari.app/jobs/7ea4c8b8-a28f-4363-a33f-80571f2864b7",
+      "duration_seconds": 45,
+      "timeline": "JobStatusName.PENDING -> JobStatusName.CLAIMED -> JobStatusName.VALIDATING -> JobStatusName.RUNNING -> JobStatusName.UPLOADING -> JobStatusName.COMPLETED",
+      "description": "Extract connect() equations between components",
+      "artifacts": [
+        {
+          "id": "c2e5efed-2459-43e3-9acf-c653173ad228",
+          "name": "metadata.json",
+          "size": 272,
+          "link": "https://demo.istari.app/artifacts/c2e5efed-2459-43e3-9acf-c653173ad228",
+          "file_id": "b66eae96-f609-48d4-8ee6-105f65f2eec9",
+          "content": {
+            "function": "ExtractConnections",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "total_connections": 2,
+              "unique_components_connected": 3,
+              "is_fully_connected": true
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "272256f5-6092-4e2f-9b0e-1fb76c097b51",
+          "name": "connections.json",
+          "size": 878,
+          "link": "https://demo.istari.app/artifacts/272256f5-6092-4e2f-9b0e-1fb76c097b51",
+          "file_id": "b89e30ba-3825-41de-ab76-cf3dd6889c91",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "connections": [
+              {
+                "from_port": "resistor.n",
+                "to_port": "inductor.p",
+                "from_component": "resistor",
+                "to_component": "inductor"
+              },
+              {
+                "from_port": "inductor.n",
+                "to_port": "emf.p",
+                "from_component": "inductor",
+                "to_component": "emf"
+              }
+            ],
+            "connection_graph": {
+              "nodes": [
+                "emf",
+                "inductor",
+                "resistor"
+              ],
+              "edges": [
+                {
+                  "source": "resistor",
+                  "target": "inductor",
+                  "port_pair": [
+                    "n",
+                    "p"
+                  ]
+                },
+                {
+                  "source": "inductor",
+                  "target": "emf",
+                  "port_pair": [
+                    "n",
+                    "p"
+                  ]
+                }
+              ]
+            },
+            "statistics": {
+              "total_connections": 2,
+              "unique_components_connected": 3,
+              "is_fully_connected": true
+            }
+          }
+        },
+        {
+          "id": "8652d2b2-87da-44d0-a947-b24a1aba2835",
+          "name": "metadata.json",
+          "size": 347,
+          "link": "https://demo.istari.app/artifacts/8652d2b2-87da-44d0-a947-b24a1aba2835",
+          "file_id": "0f1d5a68-3cea-4d77-bf6f-ef8d44062d53",
+          "content": {
+            "function": "ExtractComponents",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "total_components": 3,
+              "unique_types": 3,
+              "by_package": {
+                "Modelica.Electrical.Analog.Basic": 2,
+                "Modelica.Mechanics.Rotational.Components": 1
+              }
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "c546f6b8-cc6e-4362-9820-ae2ae52522b4",
+          "name": "components.json",
+          "size": 987,
+          "link": "https://demo.istari.app/artifacts/c546f6b8-cc6e-4362-9820-ae2ae52522b4",
+          "file_id": "5b876859-1576-4ef4-9df5-22384deff570",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "components": [
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Resistor",
+                "name": "resistor",
+                "modifications": {
+                  "R": "R"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Inductor",
+                "name": "inductor",
+                "modifications": {
+                  "L": "L"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Mechanics.Rotational.Components.Inertia",
+                "name": "inertia",
+                "modifications": {
+                  "J": "J"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              }
+            ],
+            "statistics": {
+              "total_components": 3,
+              "unique_types": 3,
+              "by_package": {
+                "Modelica.Electrical.Analog.Basic": 2,
+                "Modelica.Mechanics.Rotational.Components": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "02fd1a98-22fa-4da7-85ea-53f10a4bc7ee",
+          "name": "metadata.json",
+          "size": 269,
+          "link": "https://demo.istari.app/artifacts/02fd1a98-22fa-4da7-85ea-53f10a4bc7ee",
+          "file_id": "c0b4a726-45a3-4a1c-834a-9c570f254be0",
+          "content": {
+            "function": "ParseModelica",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "num_components": 3,
+              "num_parameters": 3,
+              "num_connections": 2,
+              "num_equations": 2
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "8cd4b23c-fc70-4e5e-acc0-a683d018561b",
+          "name": "model_structure.json",
+          "size": 1839,
+          "link": "https://demo.istari.app/artifacts/8cd4b23c-fc70-4e5e-acc0-a683d018561b",
+          "file_id": "e74b50a1-f81d-4507-93e1-a7789bd7c511",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "within_clause": "Examples",
+            "model_type": "model",
+            "extends": [],
+            "components": [
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Resistor",
+                "name": "resistor",
+                "modifications": {
+                  "R": "R"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Inductor",
+                "name": "inductor",
+                "modifications": {
+                  "L": "L"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Mechanics.Rotational.Components.Inertia",
+                "name": "inertia",
+                "modifications": {
+                  "J": "J"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "R",
+                "type": "Real",
+                "default_value": "1.0",
+                "unit": "Ohm",
+                "description": "Resistance [Ohm]"
+              },
+              {
+                "name": "L",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "H",
+                "description": "Inductance [H]"
+              },
+              {
+                "name": "J",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "kg.m2",
+                "description": "Inertia [kg.m2]"
+              }
+            ],
+            "connections": [
+              {
+                "from_port": "resistor.n",
+                "to_port": "inductor.p",
+                "from_component": "resistor",
+                "to_component": "inductor"
+              },
+              {
+                "from_port": "inductor.n",
+                "to_port": "emf.p",
+                "from_component": "inductor",
+                "to_component": "emf"
+              }
+            ],
+            "equations": [
+              "connect(resistor.n,inductor.p)",
+              "connect(inductor.n,emf.p)"
+            ],
+            "statistics": {
+              "num_components": 3,
+              "num_parameters": 3,
+              "num_connections": 2,
+              "num_equations": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ExtractParameters",
+      "function_key": "@istari:ExtractParameters",
+      "status": "COMPLETED",
+      "job_id": "9f1a443a-494e-475d-84aa-798695658869",
+      "job_url": "https://demo.istari.app/jobs/9f1a443a-494e-475d-84aa-798695658869",
+      "duration_seconds": 45,
+      "timeline": "JobStatusName.PENDING -> JobStatusName.CLAIMED -> JobStatusName.VALIDATING -> JobStatusName.RUNNING -> JobStatusName.UPLOADING -> JobStatusName.COMPLETED",
+      "description": "Extract parameter declarations with types, defaults, units",
+      "artifacts": [
+        {
+          "id": "cb5dfe01-c6d2-4c06-89a7-dcdd2351001d",
+          "name": "parameters.json",
+          "size": 637,
+          "link": "https://demo.istari.app/artifacts/cb5dfe01-c6d2-4c06-89a7-dcdd2351001d",
+          "file_id": "0bf7cabe-f5b2-4496-a9f3-2d6e2b567a64",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "parameters": [
+              {
+                "name": "R",
+                "type": "Real",
+                "default_value": "1.0",
+                "unit": "Ohm",
+                "description": "Resistance [Ohm]"
+              },
+              {
+                "name": "L",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "H",
+                "description": "Inductance [H]"
+              },
+              {
+                "name": "J",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "kg.m2",
+                "description": "Inertia [kg.m2]"
+              }
+            ],
+            "statistics": {
+              "total_parameters": 3,
+              "by_type": {
+                "Real": 3
+              },
+              "all_have_defaults": true
+            }
+          }
+        },
+        {
+          "id": "59f52a84-52d3-4990-b597-2880aebf6938",
+          "name": "metadata.json",
+          "size": 271,
+          "link": "https://demo.istari.app/artifacts/59f52a84-52d3-4990-b597-2880aebf6938",
+          "file_id": "9b905d47-c8f6-4085-a24e-474683e83bd4",
+          "content": {
+            "function": "ExtractParameters",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "total_parameters": 3,
+              "by_type": {
+                "Real": 3
+              },
+              "all_have_defaults": true
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "c2e5efed-2459-43e3-9acf-c653173ad228",
+          "name": "metadata.json",
+          "size": 272,
+          "link": "https://demo.istari.app/artifacts/c2e5efed-2459-43e3-9acf-c653173ad228",
+          "file_id": "b66eae96-f609-48d4-8ee6-105f65f2eec9",
+          "content": {
+            "function": "ExtractConnections",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "total_connections": 2,
+              "unique_components_connected": 3,
+              "is_fully_connected": true
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "272256f5-6092-4e2f-9b0e-1fb76c097b51",
+          "name": "connections.json",
+          "size": 878,
+          "link": "https://demo.istari.app/artifacts/272256f5-6092-4e2f-9b0e-1fb76c097b51",
+          "file_id": "b89e30ba-3825-41de-ab76-cf3dd6889c91",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "connections": [
+              {
+                "from_port": "resistor.n",
+                "to_port": "inductor.p",
+                "from_component": "resistor",
+                "to_component": "inductor"
+              },
+              {
+                "from_port": "inductor.n",
+                "to_port": "emf.p",
+                "from_component": "inductor",
+                "to_component": "emf"
+              }
+            ],
+            "connection_graph": {
+              "nodes": [
+                "emf",
+                "inductor",
+                "resistor"
+              ],
+              "edges": [
+                {
+                  "source": "resistor",
+                  "target": "inductor",
+                  "port_pair": [
+                    "n",
+                    "p"
+                  ]
+                },
+                {
+                  "source": "inductor",
+                  "target": "emf",
+                  "port_pair": [
+                    "n",
+                    "p"
+                  ]
+                }
+              ]
+            },
+            "statistics": {
+              "total_connections": 2,
+              "unique_components_connected": 3,
+              "is_fully_connected": true
+            }
+          }
+        },
+        {
+          "id": "8652d2b2-87da-44d0-a947-b24a1aba2835",
+          "name": "metadata.json",
+          "size": 347,
+          "link": "https://demo.istari.app/artifacts/8652d2b2-87da-44d0-a947-b24a1aba2835",
+          "file_id": "0f1d5a68-3cea-4d77-bf6f-ef8d44062d53",
+          "content": {
+            "function": "ExtractComponents",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "total_components": 3,
+              "unique_types": 3,
+              "by_package": {
+                "Modelica.Electrical.Analog.Basic": 2,
+                "Modelica.Mechanics.Rotational.Components": 1
+              }
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "c546f6b8-cc6e-4362-9820-ae2ae52522b4",
+          "name": "components.json",
+          "size": 987,
+          "link": "https://demo.istari.app/artifacts/c546f6b8-cc6e-4362-9820-ae2ae52522b4",
+          "file_id": "5b876859-1576-4ef4-9df5-22384deff570",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "components": [
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Resistor",
+                "name": "resistor",
+                "modifications": {
+                  "R": "R"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Inductor",
+                "name": "inductor",
+                "modifications": {
+                  "L": "L"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Mechanics.Rotational.Components.Inertia",
+                "name": "inertia",
+                "modifications": {
+                  "J": "J"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              }
+            ],
+            "statistics": {
+              "total_components": 3,
+              "unique_types": 3,
+              "by_package": {
+                "Modelica.Electrical.Analog.Basic": 2,
+                "Modelica.Mechanics.Rotational.Components": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "02fd1a98-22fa-4da7-85ea-53f10a4bc7ee",
+          "name": "metadata.json",
+          "size": 269,
+          "link": "https://demo.istari.app/artifacts/02fd1a98-22fa-4da7-85ea-53f10a4bc7ee",
+          "file_id": "c0b4a726-45a3-4a1c-834a-9c570f254be0",
+          "content": {
+            "function": "ParseModelica",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "num_components": 3,
+              "num_parameters": 3,
+              "num_connections": 2,
+              "num_equations": 2
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "8cd4b23c-fc70-4e5e-acc0-a683d018561b",
+          "name": "model_structure.json",
+          "size": 1839,
+          "link": "https://demo.istari.app/artifacts/8cd4b23c-fc70-4e5e-acc0-a683d018561b",
+          "file_id": "e74b50a1-f81d-4507-93e1-a7789bd7c511",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "within_clause": "Examples",
+            "model_type": "model",
+            "extends": [],
+            "components": [
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Resistor",
+                "name": "resistor",
+                "modifications": {
+                  "R": "R"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Inductor",
+                "name": "inductor",
+                "modifications": {
+                  "L": "L"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Mechanics.Rotational.Components.Inertia",
+                "name": "inertia",
+                "modifications": {
+                  "J": "J"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "R",
+                "type": "Real",
+                "default_value": "1.0",
+                "unit": "Ohm",
+                "description": "Resistance [Ohm]"
+              },
+              {
+                "name": "L",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "H",
+                "description": "Inductance [H]"
+              },
+              {
+                "name": "J",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "kg.m2",
+                "description": "Inertia [kg.m2]"
+              }
+            ],
+            "connections": [
+              {
+                "from_port": "resistor.n",
+                "to_port": "inductor.p",
+                "from_component": "resistor",
+                "to_component": "inductor"
+              },
+              {
+                "from_port": "inductor.n",
+                "to_port": "emf.p",
+                "from_component": "inductor",
+                "to_component": "emf"
+              }
+            ],
+            "equations": [
+              "connect(resistor.n,inductor.p)",
+              "connect(inductor.n,emf.p)"
+            ],
+            "statistics": {
+              "num_components": 3,
+              "num_parameters": 3,
+              "num_connections": 2,
+              "num_equations": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CompareModels",
+      "function_key": "@istari:CompareModels",
+      "status": "COMPLETED",
+      "job_id": "9bfb15b5-55d5-40e8-9b27-e6ff9ce2fb3d",
+      "job_url": "https://demo.istari.app/jobs/9bfb15b5-55d5-40e8-9b27-e6ff9ce2fb3d",
+      "duration_seconds": 60,
+      "timeline": "JobStatusName.PENDING -> JobStatusName.CLAIMED -> JobStatusName.VALIDATING -> JobStatusName.RUNNING -> JobStatusName.UPLOADING -> JobStatusName.COMPLETED",
+      "description": "Diff DC Motor v1 vs v2 \u2014 detect parameter changes, added capacitor",
+      "artifacts": [
+        {
+          "id": "a761ddd1-0172-440a-982d-295600ab5df9",
+          "name": "metadata.json",
+          "size": 311,
+          "link": "https://demo.istari.app/artifacts/a761ddd1-0172-440a-982d-295600ab5df9",
+          "file_id": "12c04c24-4100-48b1-9fdd-2662ceb6d8ec",
+          "content": {
+            "function": "CompareModels",
+            "model_a": "dc_motor.mo",
+            "model_b": "dc_motor_v2.mo",
+            "summary": {
+              "total_changes": 4,
+              "components_changed": 1,
+              "connections_changed": 1,
+              "parameters_changed": 2,
+              "is_breaking_change": false
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "79b3be92-eee8-4110-a032-96a9350c5c14",
+          "name": "comparison.json",
+          "size": 1086,
+          "link": "https://demo.istari.app/artifacts/79b3be92-eee8-4110-a032-96a9350c5c14",
+          "file_id": "019b7584-1d47-4bfa-9a34-a99bd3f51fdd",
+          "content": {
+            "model_a": "dc_motor.mo",
+            "model_b": "dc_motor_v2.mo",
+            "model_a_name": "DCMotor",
+            "model_b_name": "DCMotor",
+            "components": {
+              "added": [
+                {
+                  "type": "Modelica.Electrical.Analog.Basic.Capacitor",
+                  "name": "capacitor"
+                }
+              ],
+              "removed": [],
+              "modified": []
+            },
+            "connections": {
+              "added": [
+                {
+                  "from_port": "capacitor.p",
+                  "to_port": "resistor.n"
+                }
+              ],
+              "removed": [],
+              "unchanged": [
+                {
+                  "from_port": "resistor.n",
+                  "to_port": "inductor.p"
+                },
+                {
+                  "from_port": "inductor.n",
+                  "to_port": "emf.p"
+                }
+              ]
+            },
+            "parameters": {
+              "added": [
+                {
+                  "name": "C",
+                  "type": "Real",
+                  "default_value": "0.001"
+                }
+              ],
+              "removed": [],
+              "modified": [
+                {
+                  "name": "R",
+                  "old_default": "1.0",
+                  "new_default": "2.0"
+                }
+              ]
+            },
+            "summary": {
+              "total_changes": 4,
+              "components_changed": 1,
+              "connections_changed": 1,
+              "parameters_changed": 2,
+              "is_breaking_change": false
+            }
+          }
+        },
+        {
+          "id": "cb5dfe01-c6d2-4c06-89a7-dcdd2351001d",
+          "name": "parameters.json",
+          "size": 637,
+          "link": "https://demo.istari.app/artifacts/cb5dfe01-c6d2-4c06-89a7-dcdd2351001d",
+          "file_id": "0bf7cabe-f5b2-4496-a9f3-2d6e2b567a64",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "parameters": [
+              {
+                "name": "R",
+                "type": "Real",
+                "default_value": "1.0",
+                "unit": "Ohm",
+                "description": "Resistance [Ohm]"
+              },
+              {
+                "name": "L",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "H",
+                "description": "Inductance [H]"
+              },
+              {
+                "name": "J",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "kg.m2",
+                "description": "Inertia [kg.m2]"
+              }
+            ],
+            "statistics": {
+              "total_parameters": 3,
+              "by_type": {
+                "Real": 3
+              },
+              "all_have_defaults": true
+            }
+          }
+        },
+        {
+          "id": "59f52a84-52d3-4990-b597-2880aebf6938",
+          "name": "metadata.json",
+          "size": 271,
+          "link": "https://demo.istari.app/artifacts/59f52a84-52d3-4990-b597-2880aebf6938",
+          "file_id": "9b905d47-c8f6-4085-a24e-474683e83bd4",
+          "content": {
+            "function": "ExtractParameters",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "total_parameters": 3,
+              "by_type": {
+                "Real": 3
+              },
+              "all_have_defaults": true
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "c2e5efed-2459-43e3-9acf-c653173ad228",
+          "name": "metadata.json",
+          "size": 272,
+          "link": "https://demo.istari.app/artifacts/c2e5efed-2459-43e3-9acf-c653173ad228",
+          "file_id": "b66eae96-f609-48d4-8ee6-105f65f2eec9",
+          "content": {
+            "function": "ExtractConnections",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "total_connections": 2,
+              "unique_components_connected": 3,
+              "is_fully_connected": true
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "272256f5-6092-4e2f-9b0e-1fb76c097b51",
+          "name": "connections.json",
+          "size": 878,
+          "link": "https://demo.istari.app/artifacts/272256f5-6092-4e2f-9b0e-1fb76c097b51",
+          "file_id": "b89e30ba-3825-41de-ab76-cf3dd6889c91",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "connections": [
+              {
+                "from_port": "resistor.n",
+                "to_port": "inductor.p",
+                "from_component": "resistor",
+                "to_component": "inductor"
+              },
+              {
+                "from_port": "inductor.n",
+                "to_port": "emf.p",
+                "from_component": "inductor",
+                "to_component": "emf"
+              }
+            ],
+            "connection_graph": {
+              "nodes": [
+                "emf",
+                "inductor",
+                "resistor"
+              ],
+              "edges": [
+                {
+                  "source": "resistor",
+                  "target": "inductor",
+                  "port_pair": [
+                    "n",
+                    "p"
+                  ]
+                },
+                {
+                  "source": "inductor",
+                  "target": "emf",
+                  "port_pair": [
+                    "n",
+                    "p"
+                  ]
+                }
+              ]
+            },
+            "statistics": {
+              "total_connections": 2,
+              "unique_components_connected": 3,
+              "is_fully_connected": true
+            }
+          }
+        },
+        {
+          "id": "8652d2b2-87da-44d0-a947-b24a1aba2835",
+          "name": "metadata.json",
+          "size": 347,
+          "link": "https://demo.istari.app/artifacts/8652d2b2-87da-44d0-a947-b24a1aba2835",
+          "file_id": "0f1d5a68-3cea-4d77-bf6f-ef8d44062d53",
+          "content": {
+            "function": "ExtractComponents",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "total_components": 3,
+              "unique_types": 3,
+              "by_package": {
+                "Modelica.Electrical.Analog.Basic": 2,
+                "Modelica.Mechanics.Rotational.Components": 1
+              }
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "c546f6b8-cc6e-4362-9820-ae2ae52522b4",
+          "name": "components.json",
+          "size": 987,
+          "link": "https://demo.istari.app/artifacts/c546f6b8-cc6e-4362-9820-ae2ae52522b4",
+          "file_id": "5b876859-1576-4ef4-9df5-22384deff570",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "components": [
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Resistor",
+                "name": "resistor",
+                "modifications": {
+                  "R": "R"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Inductor",
+                "name": "inductor",
+                "modifications": {
+                  "L": "L"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Mechanics.Rotational.Components.Inertia",
+                "name": "inertia",
+                "modifications": {
+                  "J": "J"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              }
+            ],
+            "statistics": {
+              "total_components": 3,
+              "unique_types": 3,
+              "by_package": {
+                "Modelica.Electrical.Analog.Basic": 2,
+                "Modelica.Mechanics.Rotational.Components": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "02fd1a98-22fa-4da7-85ea-53f10a4bc7ee",
+          "name": "metadata.json",
+          "size": 269,
+          "link": "https://demo.istari.app/artifacts/02fd1a98-22fa-4da7-85ea-53f10a4bc7ee",
+          "file_id": "c0b4a726-45a3-4a1c-834a-9c570f254be0",
+          "content": {
+            "function": "ParseModelica",
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "statistics": {
+              "num_components": 3,
+              "num_parameters": 3,
+              "num_connections": 2,
+              "num_equations": 2
+            },
+            "tool": "modelica-builder",
+            "tool_version": "0.7"
+          }
+        },
+        {
+          "id": "8cd4b23c-fc70-4e5e-acc0-a683d018561b",
+          "name": "model_structure.json",
+          "size": 1839,
+          "link": "https://demo.istari.app/artifacts/8cd4b23c-fc70-4e5e-acc0-a683d018561b",
+          "file_id": "e74b50a1-f81d-4507-93e1-a7789bd7c511",
+          "content": {
+            "source_file": "dc_motor.mo",
+            "model_name": "DCMotor",
+            "within_clause": "Examples",
+            "model_type": "model",
+            "extends": [],
+            "components": [
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Resistor",
+                "name": "resistor",
+                "modifications": {
+                  "R": "R"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Electrical.Analog.Basic.Inductor",
+                "name": "inductor",
+                "modifications": {
+                  "L": "L"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              },
+              {
+                "type": "Modelica.Mechanics.Rotational.Components.Inertia",
+                "name": "inertia",
+                "modifications": {
+                  "J": "J"
+                },
+                "description": "",
+                "is_replaceable": false,
+                "visibility": "public"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "R",
+                "type": "Real",
+                "default_value": "1.0",
+                "unit": "Ohm",
+                "description": "Resistance [Ohm]"
+              },
+              {
+                "name": "L",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "H",
+                "description": "Inductance [H]"
+              },
+              {
+                "name": "J",
+                "type": "Real",
+                "default_value": "0.01",
+                "unit": "kg.m2",
+                "description": "Inertia [kg.m2]"
+              }
+            ],
+            "connections": [
+              {
+                "from_port": "resistor.n",
+                "to_port": "inductor.p",
+                "from_component": "resistor",
+                "to_component": "inductor"
+              },
+              {
+                "from_port": "inductor.n",
+                "to_port": "emf.p",
+                "from_component": "inductor",
+                "to_component": "emf"
+              }
+            ],
+            "equations": [
+              "connect(resistor.n,inductor.p)",
+              "connect(inductor.n,emf.p)"
+            ],
+            "statistics": {
+              "num_components": 3,
+              "num_parameters": 3,
+              "num_connections": 2,
+              "num_equations": 2
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "input_models": [
+    {
+      "name": "dc_motor.mo",
+      "model_id": "263c7aae-bbce-408b-a916-fbd5b2511fbc"
+    },
+    {
+      "name": "dc_motor_v2.mo",
+      "model_id": "e2702b80-bfe4-46fa-b172-c0758aa03de7"
+    },
+    {
+      "name": "spring_mass_damper.mo",
+      "model_id": "c810b9bc-2ac4-4059-a7eb-f48b71470af2"
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "completed": 5,
+    "failed": 0,
+    "tracked_files": 14,
+    "version_num": 7
+  }
+}

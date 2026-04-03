@@ -5,6 +5,8 @@
   "timestamp": "2026-04-01T13:27:16.331292+00:00",
   "duration_s": 462.473362,
   "platform_url": "https://fileservice-v2.demo.istari.app",
+  "system_id": "c329f430-825c-4355-aad3-001f43ea4192",
+  "system_url": "https://demo.istari.app/systems/c329f430-825c-4355-aad3-001f43ea4192",
   "models_uploaded": {
     "dc_motor": "aca26c42-4c85-4bc8-86c1-88ca8cfbd7bf",
     "dc_motor_v2": "ab3848f0-ef5b-4337-902c-99ba98da8f11"
